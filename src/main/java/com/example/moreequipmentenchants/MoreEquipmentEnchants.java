@@ -21,8 +21,8 @@ public class MoreEquipmentEnchants {
     public static final RegistryObject<Enchantment> KNOCKBACK_PROTECTION =
             ENCHANTMENTS.register("knockback_protection", KnockbackProtectionEnchantment::new);
 
-    public static final RegistryObject<Enchantment> FAST_MINING =
-            ENCHANTMENTS.register("fast_mining", FastMiningEnchantment::new);
+    public static final RegistryObject<Enchantment> FAST_ATTACK =
+            ENCHANTMENTS.register("fast_attack", FastAttackEnchantment::new);
 
     public static final RegistryObject<Enchantment> TOUGHNESS_BOOST =
             ENCHANTMENTS.register("toughness_boost", ToughnessBoostEnchantment::new);

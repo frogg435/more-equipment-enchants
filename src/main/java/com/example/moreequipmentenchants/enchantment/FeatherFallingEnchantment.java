@@ -13,6 +13,11 @@ public class FeatherFallingEnchantment extends Enchantment {
     }
 
     @Override
+    public int getMinLevel() {
+        return 5;
+    }
+
+    @Override
     public int getMaxLevel() {
         return 5;
     }

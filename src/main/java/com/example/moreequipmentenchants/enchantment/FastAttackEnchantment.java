@@ -4,11 +4,11 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 
-public class FastMiningEnchantment extends Enchantment {
+public class FastAttackEnchantment extends Enchantment {
 
-    public FastMiningEnchantment() {
+    public FastAttackEnchantment() {
         super(Rarity.RARE,
-                EnchantmentCategory.DIGGER,
+                EnchantmentCategory.WEAPON,
                 new EquipmentSlot[]{EquipmentSlot.MAINHAND});
     }
 

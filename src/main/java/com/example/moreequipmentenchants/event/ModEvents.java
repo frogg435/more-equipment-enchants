@@ -22,7 +22,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.UUID;
@@ -35,39 +34,53 @@ public class ModEvents {
     private static final UUID ARMOR_TOUGHNESS_UUID =
             UUID.fromString("e1f8a3d5-2c4e-4b6a-9d3c-7f5e8b2a1c3d");
 
+    private static final UUID ATTACK_SPEED_UUID =
+            UUID.fromString("a3b7d9e2-5f6a-4c8b-9e1f-3d7c2b8a5f1e");
+
     @SubscribeEvent
     public void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
         EquipmentSlot slot = event.getSlotType();
-
-        if (slot != EquipmentSlot.HEAD &&
-            slot != EquipmentSlot.CHEST &&
-            slot != EquipmentSlot.LEGS &&
-            slot != EquipmentSlot.FEET) {
-            return;
-        }
-
         ItemStack stack = event.getItemStack();
 
-        int knockbackLevel = stack.getEnchantmentLevel(
-                MoreEquipmentEnchants.KNOCKBACK_PROTECTION.get());
-        if (knockbackLevel > 0) {
-            event.addModifier(Attributes.KNOCKBACK_RESISTANCE,
-                    new AttributeModifier(
-                            KNOCKBACK_RESISTANCE_UUID,
-                            "Knockback protection",
-                            0.1D * knockbackLevel,
-                            AttributeModifier.Operation.ADDITION));
+        // 护甲附魔：击退保护、韧性增强
+        if (slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST ||
+            slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET) {
+
+            int knockbackLevel = stack.getEnchantmentLevel(
+                    MoreEquipmentEnchants.KNOCKBACK_PROTECTION.get());
+            if (knockbackLevel > 0) {
+                event.addModifier(Attributes.KNOCKBACK_RESISTANCE,
+                        new AttributeModifier(
+                                KNOCKBACK_RESISTANCE_UUID,
+                                "Knockback protection",
+                                0.1D * knockbackLevel,
+                                AttributeModifier.Operation.ADDITION));
+            }
+
+            int toughnessLevel = stack.getEnchantmentLevel(
+                    MoreEquipmentEnchants.TOUGHNESS_BOOST.get());
+            if (toughnessLevel > 0) {
+                event.addModifier(Attributes.ARMOR_TOUGHNESS,
+                        new AttributeModifier(
+                                ARMOR_TOUGHNESS_UUID,
+                                "Toughness boost",
+                                1.0D * toughnessLevel,
+                                AttributeModifier.Operation.ADDITION));
+            }
         }
 
-        int toughnessLevel = stack.getEnchantmentLevel(
-                MoreEquipmentEnchants.TOUGHNESS_BOOST.get());
-        if (toughnessLevel > 0) {
-            event.addModifier(Attributes.ARMOR_TOUGHNESS,
-                    new AttributeModifier(
-                            ARMOR_TOUGHNESS_UUID,
-                            "Toughness boost",
-                            1.0D * toughnessLevel,
-                            AttributeModifier.Operation.ADDITION));
+        // 主手武器/工具：快速攻击
+        if (slot == EquipmentSlot.MAINHAND) {
+            int fastAttackLevel = stack.getEnchantmentLevel(
+                    MoreEquipmentEnchants.FAST_ATTACK.get());
+            if (fastAttackLevel > 0) {
+                event.addModifier(Attributes.ATTACK_SPEED,
+                        new AttributeModifier(
+                                ATTACK_SPEED_UUID,
+                                "Fast attack",
+                                0.2D * fastAttackLevel,
+                                AttributeModifier.Operation.ADDITION));
+            }
         }
     }
 
@@ -123,16 +136,6 @@ public class ModEvents {
     }
 
     @SubscribeEvent
-    public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        ItemStack stack = event.getEntity().getMainHandItem();
-        int level = stack.getEnchantmentLevel(
-                MoreEquipmentEnchants.FAST_MINING.get());
-        if (level > 0) {
-            event.setNewSpeed(event.getNewSpeed() + 0.5F * level);
-        }
-    }
-
-    @SubscribeEvent
     public void onLootTableLoad(LootTableLoadEvent event) {
         ResourceLocation name = event.getName();
 
@@ -144,7 +147,7 @@ public class ModEvents {
         LootPool pool = LootPool.lootPool()
                 .setRolls(UniformGenerator.between(0, 1))
                 .add(createBookEntry(MoreEquipmentEnchants.KNOCKBACK_PROTECTION.get(), 5, 3))
-                .add(createBookEntry(MoreEquipmentEnchants.FAST_MINING.get(), 3, 3))
+                .add(createBookEntry(MoreEquipmentEnchants.FAST_ATTACK.get(), 3, 3))
                 .add(createBookEntry(MoreEquipmentEnchants.TOUGHNESS_BOOST.get(), 5, 3))
                 .add(createBookEntry(MoreEquipmentEnchants.MORE_PROTECTION.get(), 5, 3))
                 .add(createBookEntry(MoreEquipmentEnchants.BLAST_PROTECTION.get(), 5, 3))

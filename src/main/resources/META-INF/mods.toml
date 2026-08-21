@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="more_equipment_enchants"
-version="1.0.0"
+version="1.1.0"
 displayName="更多装备附魔"
 description="添加更多装备附魔"
 authors="Example"

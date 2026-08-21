@@ -1,10 +1,10 @@
 {
   "enchantment.more_equipment_enchants.knockback_protection": "Knockback Protection",
-  "enchantment.more_equipment_enchants.fast_mining": "Fast Mining",
+  "enchantment.more_equipment_enchants.fast_attack": "Fast Attack",
   "enchantment.more_equipment_enchants.toughness_boost": "Toughness Boost",
-  "enchantment.more_equipment_enchants.more_protection": "Protection",
-  "enchantment.more_equipment_enchants.blast_protection": "Blast Protection",
-  "enchantment.more_equipment_enchants.projectile_protection": "Projectile Protection",
-  "enchantment.more_equipment_enchants.feather_falling": "Feather Falling",
-  "enchantment.more_equipment_enchants.fire_protection": "Fire Protection"
+  "enchantment.more_equipment_enchants.more_protection": "Protection V",
+  "enchantment.more_equipment_enchants.blast_protection": "Blast Protection V",
+  "enchantment.more_equipment_enchants.projectile_protection": "Projectile Protection V",
+  "enchantment.more_equipment_enchants.feather_falling": "Feather Falling V",
+  "enchantment.more_equipment_enchants.fire_protection": "Fire Protection V"
 }
